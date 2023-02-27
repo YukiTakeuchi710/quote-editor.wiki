@@ -9,20 +9,20 @@
 ### 置換する範囲として<body></body>タグ内に読み込み範囲を限定している。
 
 link 時
-``// Select all links on the page``
-``const links = document.querySelectorAll("a");``
+// Select all links on the page
+const links = document.querySelectorAll("a");
 
-``// Add a "click" event listener on each link to intercept the click``
-``// and override the default behavior``
-``links.forEach((link) => {``
-    ``link.addEventListener("click", (event) => {``
-            ``// Override default behavior``
-            ``event.preventDefault()``
-            ``// Convert the click on the link into an AJAX request``
-            ``// Replace the current page's <body> with the <body> of the response``
-            ``// and leave the <head> unchanged``
-        ``}``
-    ``)});``
+// Add a "click" event listener on each link to intercept the click
+// and override the default behavior
+links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+            // Override default behavior
+            event.preventDefault()
+            // Convert the click on the link into an AJAX request
+            // Replace the current page's <body> with the <body> of the response
+            // and leave the <head> unchanged
+        }
+    )});
 
 
 form送信時
