@@ -1,0 +1,344 @@
+= Hotwireの機能について
+
+== Hotwireとは
+____
+Hotwireは現代的なWEBアプリケーションを作成する際に +
+多量のjavascriptを用いることなく +
+Jsonの代わりにHTMLを送信するアプローチのことです。 +
+ページのリロードの最初に読み込むページを高速化し、テンプレートをサーバ上でレンダリングし、 +
+シングルページアプリケーションと結びつけることで +
+レスポンスの速度を犠牲にすることなく、より生産性の高い開発を +
+あらゆるプログラミング言語で実現できます。 +
+____
+公式ページ :https://hotwired.dev/ +
+
+== Turbo
+____
+Hotwireの肝はTurboです。
+ページの変化やform送信の高速化のための補完的な技術です。
+複雑なページをコンポーネントに分割して、Webソケットを介して部分的なページ更新を行います。
+そのすべてをJavascriptを一切書くことなく実装できます。
+また、iOS および Android のネイティブ ハイブリッド アプリケーションと完全に統合できるように最初から設計されています。
+____
+
+=== Turbo Drive
+　特に記述する必要はなく、対応バージョン7のgemを入れていて +
+設定としてturbo.session.drive=falseにしなければ、標準的な動作として動作する。 +
+Turbo Driveはlink click や form submissionをインターセプトして、置換する範囲として<body></body>タグ内に読み込み範囲を限定している。 +
+
+リンクをクリックした際の挙動をjavascriptで記載すると
+[source,javascript]
+----
+// Select all links on the page
+const links = document.querySelectorAll("a");
+
+// Add a "click" event listener on each link to intercept the click
+// and override the default behavior
+links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+            // Override default behavior
+            event.preventDefault()
+            // Convert the click on the link into an AJAX request
+            // Replace the current page's <body> with the <body> of the response
+            // and leave the <head> unchanged
+        }
+    )});
+----
+
+form submit時
+[source,javascript]
+----
+// Select all forms on the page
+const forms = document.querySelectorAll("form");
+
+// Add a "submit" event listener on each form to intercept the submission
+// and override the default behavior
+forms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+            // Override default behavior
+            event.preventDefault()
+            // Convert the form submission into an AJAX request
+            // Replace the current page's <body> with the <body> of the response
+            // and leave the <head> unchanged
+        }
+    )});
+
+----
+headerにある関連コンポーネントの読み込みが行われないので、そちらも読み直したいときやふさわしくない場合は全体または一部で無効にしておく必要がある。 +
+
+全体で無効にする場合 +
+app/javascript/application.js
+[source,javascript]
+----
+Turbo.session.drive = false
+----
+
+特定箇所で無効にする場合
+[source,HTML]
+----
+<%= link_to ... data-turbo="false" %>
+----
+
+[source,HTML]
+----
+<form ... data-turbo="false" >
+...
+</form>
+----
+
+=== Turbo frame
+画面の一部のみをレンダリング置換する記法で、Ajax的に使用される機能でTurboを簡潔に書く機能 +
+
+<turbo_frame>タグを書くだけで部分置換の機能を実装できる。 +
+data_turbo_frame: "_top"属性を追加すると全体化される。 +
+Turbo frame内に書く場合 +
+
+view +
+app/views/quotes/_quote.html.erb
+
+[source,HTML]
+----
+<%= turbo_frame_tag quote do %>
+  <div class="quote">
+    <%= link_to quote.name,
+                quote_path(quote),
+                data: { turbo_frame: "_top" } %>
+    <div class="quote__actions">
+      <%= button_to "Delete",
+                    quote_path(quote),
+                    method: :delete,
+                    class: "btn btn--light" %>
+      <%= link_to "Edit",
+                  edit_quote_path(quote),
+                  class: "btn btn--light" %>
+    </div>
+  </div>
+<% end %>
+----
+
+
+
+app/views/quotes/edit.html.erb
+[source,HTML]
+----
+<main class="container">
+  <%= link_to sanitize("&larr; Back to quote"), quote_path(@quote) %>
+
+  <div class="header">
+    <h1>Edit quote</h1>
+  </div>
+
+  <%= turbo_frame_tag "quote_#{@quote.id}" do %>
+    <%= render "form", quote: @quote %>
+  <% end %>
+</main>
+----
+
+
+controller +
+app/controllers/quotes_controller
+[source,Ruby]
+----
+class QuotesController < ApplicationController
+...
+
+
+  def edit
+  end
+
+
+...
+----
+
+image::img/frame/edit前.PNG[editを押す]
+image::img/frame/editあと.PNG[turbo_frameタグを置換]
+
+
+
+=== Turbo_stream
+turboのより実践的な記法、Ajaxとしてより広範な機能をシンプルな記法で実践できる。 +
+Controllerからturbo_streamのformatで出力して指定したタグ要素を +
+追加、置換、更新など様々な方法で部分置換することができる。 +
+
+以下にサンプルを追加
+quoteのリストビュー +
+app/views/quotes/_quote.html.erb
+[source,HTML]
+----
+<%= turbo_stream_from current_company, "quotes" %>
+
+<div class="container">
+  <div class="header">
+    <h1>Quotes</h1>
+    <%= link_to "New quote",
+                new_quote_path,
+                class: "btn btn--primary",
+                data: { turbo_frame: dom_id(Quote.new) } %>
+  </div>
+
+  <%= turbo_frame_tag Quote.new do %>
+    <% if @quotes.none? %>
+      <%= render "quotes/empty_state" %>
+    <% end %>
+  <% end %>
+
+  <%= turbo_frame_tag "quotes" do %>
+    <%= render @quotes %>
+  <% end %>
+</div>
+----
+
+quote単体のビュー +
+app/views/quotes/index.html.erb
+[source,HTML]
+----
+<%= turbo_frame_tag quote do %>
+  <div class="quote">
+    <%= link_to quote.name,
+                quote_path(quote),
+                data: { turbo_frame: "_top" } %>
+    <div class="quote__actions">
+      <%= button_to "Delete",
+                    quote_path(quote),
+                    method: :delete,
+                    class: "btn btn--light" %>
+      <%= link_to "Edit",
+                  edit_quote_path(quote),
+                  class: "btn btn--light" %>
+    </div>
+  </div>
+<% end %>
+----
+
+==== 追加の場合(prepend)
+
+
+quoteを新規追加するビュー +
+app/views/quotes/new.html.erb
+----
+<main class="container">
+  <%= link_to sanitize("&larr; Back to quotes"), quotes_path %>
+
+  <div class="header">
+    <h1>New quote</h1>
+  </div>
+
+  <%= turbo_frame_tag @quote do %>
+    <%= render "form", quote: @quote %>
+  <% end %>
+</main>
+----
+
+[source,Ruby]
+----
+class QuotesController < ApplicationController
+... 
+
+  def new
+    @quote = Quote.new
+  end
+
+  def create
+    # Only this first line changes to make sure the association is created
+    @quote = current_company.quotes.build(quote_params)
+
+    if @quote.save
+      respond_to do |format|
+        format.html { redirect_to quotes_path, notice: "Quote was successfully created." }
+        format.turbo_stream { flash.now[:notice] = "Quote was successfully created." }
+      end
+    else
+      render :new
+    end
+  end
+
+....
+----
+
+viewsディレクトリに{アクション名}.turbo_stream.erbを配置することで動きを記載する。 +
+prependの場合 +
+app/views/quotes/create.turbo_stream.erb +
+
+[source,Ruby]
+----
+<%= turbo_stream.prepend "quotes", partial: "quotes/quote", locals: { quote: @quote } %>
+<%= turbo_stream.update Quote.new, "" %>
+<%= render_turbo_stream_flash_messages %>
+----
+quotes/quoteをid="quotes"の要素の上部分に挿入する。 +
+Quote.newの部分を何も渡さずに更新し、buttonに戻す。 +
+
+image::img/new/new前.PNG[]
+image::img/new/new をクリック.PNG[]
+image::img/new/追加後.PNG[]
+
+==== 更新の場合
+
+app/controllers/quotes_controller
+[source,Ruby]
+----
+class QuotesController < ApplicationController
+
+....
+
+  def update
+    if @quote.update(quote_params)
+      respond_to do |format|
+        format.html { redirect_to quotes_path, notice: "Quote was successfully updated." }
+        format.turbo_stream { flash.now[:notice] = "Quote was successfully updated." }
+      end
+    else
+      # Add `status: :unprocessable_entity` here
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+....
+
+----
+
+app/quotes/update.turbo_frame.erb +
+[source,Ruby]
+----
+<%= turbo_stream.replace @quote %>
+<%= render_turbo_stream_flash_messages %>
+----
+
+編集対象のquoteをコントローラから更新したquoteで置換する。 +
+
+image::img/edit/editを押す前.PNG[]
+image::img/edit/editを押した後.PNG[]
+image::img/edit/updateあと.PNG[]
+
+
+==== 削除の場合
+
+app/controllers/quotes_controller
+[source,Ruby]
+----
+class QuotesController < ApplicationController
+
+....
+
+  def destroy
+    @quote.destroy
+    respond_to do |format|
+      format.html { redirect_to quotes_path, notice: "Quote was successfully destroyed." }
+      format.turbo_stream { flash.now[:notice] = "Quote was successfully destroyed." }
+    end
+  end
+
+....
+
+----
+
+app/views/quotes/destroy.turbo_stream
+----
+<%= turbo_stream.remove @quote %>
+<%= render_turbo_stream_flash_messages %>
+----
+turbo_stream.removeで対象要素を削除する。
+
+
+image::img/destroy/destroy前.PNG[]
+image::img/destroy/destroy後.PNG[]
