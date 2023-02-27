@@ -150,8 +150,8 @@ class QuotesController < ApplicationController
 ...
 ----
 
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/frame/edit前.PNG[editを押す]
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/frame/editあと.PNG[turbo_frameタグを置換]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/frame/edit前.PNG[editを押す]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/frame/editあと.PNG[turbo_frameタグを置換]
 
 
 
@@ -268,9 +268,9 @@ app/views/quotes/create.turbo_stream.erb +
 quotes/quoteをid="quotes"の要素の上部分に挿入する。 +
 Quote.newの部分を何も渡さずに更新し、buttonに戻す。 +
 
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/new/new前.PNG[]
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/new/new をクリック.PNG[]
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/new/追加後.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/new/new前.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/new/new をクリック.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/new/追加後.PNG[]
 
 ==== 更新の場合
 
@@ -306,9 +306,9 @@ app/quotes/update.turbo_frame.erb +
 
 編集対象のquoteをコントローラから更新したquoteで置換する。 +
 
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/edit/editを押す前.PNG[]
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/edit/editを押した後.PNG[]
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/edit/updateあと.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/edit/editを押す前.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/edit/editを押した後.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/edit/updateあと.PNG[]
 
 
 ==== 削除の場合
@@ -340,5 +340,5 @@ app/views/quotes/destroy.turbo_stream
 turbo_stream.removeで対象要素を削除する。
 
 
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/destroy/destroy前.PNG[]
-image::https://github.com/YukiTakeuchi710/git-image/main/Turbo/destroy/destroy後.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/destroy/destroy前.PNG[]
+image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/destroy/destroy後.PNG[]
