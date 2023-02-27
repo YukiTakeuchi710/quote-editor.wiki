@@ -3,10 +3,10 @@
 	`"stimulus-rails"`
 
 # Turbo_drive
-　特に記述する必要はなく、対応バージョン7のgemを入れていて
-設定としてturbo.session.drive=falseにしなければ、標準的な動作として動くはず。
-Turbo Driveはlink click や form submissionをインターセプトして、
-置換する範囲として<body></body>タグ内に読み込み範囲を限定している。
+## 　特に記述する必要はなく、対応バージョン7のgemを入れていて
+## 設定としてturbo.session.drive=falseにしなければ、標準的な動作として動くはず。
+## Turbo Driveはlink click や form submissionをインターセプトして、
+## 置換する範囲として<body></body>タグ内に読み込み範囲を限定している。
 
 link 時
 `// Select all links on the page`
