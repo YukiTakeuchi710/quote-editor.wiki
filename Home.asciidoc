@@ -11,7 +11,17 @@ Jsonの代わりにHTMLを送信するアプローチのことです。 +
 あらゆるプログラミング言語で実現できます。 +
 ____
 公式ページ link:https://hotwired.dev/[] +
+以下の要素で構成される 
 
+** <<Turbo>>
+*** <<Turbo-Drive,Turbo Drive >>
+*** <<Turbo-Frame,Turbo Frame >>
+*** <<Turbo-Stream,Turbo Stream >>
+** <<Stimulus, Stimulus>> 
+
+** Strada(まだ未公開)
+
+[[Turbo]]
 == Turbo
 ____
 Hotwireの肝はTurboです。
@@ -20,7 +30,7 @@ Hotwireの肝はTurboです。
 そのすべてをJavascriptを一切書くことなく実装できます。
 また、iOS および Android のネイティブ ハイブリッド アプリケーションと完全に統合できるように最初から設計されています。
 ____
-
+[[Turbo-Drive]]
 === Turbo Drive
 　特に記述する必要はなく、対応バージョン7のgemを入れていて +
 設定としてturbo.session.drive=falseにしなければ、標準的な動作として動作する。 +
@@ -85,7 +95,7 @@ Turbo.session.drive = false
 ...
 </form>
 ----
-
+[[Turbo-Frame]]
 === Turbo frame
 画面の一部のみをレンダリング置換する記法で、Ajax的に使用される機能でTurboを簡潔に書く機能 +
 
@@ -154,7 +164,7 @@ image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/f
 image::https://raw.githubusercontent.com/YukiTakeuchi710/git-image/imagesTurbo/frame/editあと.PNG[turbo_frameタグを置換]
 
 
-
+[[Turbo-Stream]]
 === Turbo_stream
 turboのより実践的な記法、Ajaxとしてより広範な機能をシンプルな記法で実践できる。 +
 Controllerからturbo_streamのformatで出力して指定したタグ要素を +
