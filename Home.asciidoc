@@ -1,5 +1,7 @@
 = Hotwireの機能について
 
+[[Home-anchor]]
+
 == Hotwireとは
 ____
 Hotwireは現代的なWEBアプリケーションを作成する際に +
@@ -175,7 +177,7 @@ class QuotesController < ApplicationController
 === Turbo_stream
 turboのより実践的な記法、Ajaxとしてより広範な機能をシンプルな記法で実践できる。 +
 Controllerからturbo_streamのformatで出力して指定したタグ要素を +
-追加、置換、更新など様々な方法で部分置換することができる。 +
+追加、置換、更新、削除など様々な方法で部分置換することができる。 +
 
 以下にサンプルを追加
 quoteのリストビュー +
