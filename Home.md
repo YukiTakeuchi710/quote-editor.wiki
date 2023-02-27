@@ -1,6 +1,6 @@
 # 対応gem
-`	"turbo-rails"`
-	`"stimulus-rails"`
+**"turbo-rails"**
+**"stimulus-rails"**
 
 # Turbo_drive
 ### 　特に記述する必要はなく、対応バージョン7のgemを入れていて
