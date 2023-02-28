@@ -365,7 +365,7 @@ turbo_stream.removeで対象要素を削除する。
 [[Stimulus]]
 == Stimulus
 ____
-Turboは少なくとも80javascriptで使ってきた相互アクションを補うことができますが、
+Turboは少なくとも8割はjavascriptで使ってきた相互アクションを補うことができますが、
 カスタムコードが必要とされる箇所も多少はあります。
 StumulusはHTML中心のアプローチで定義と記述を楽にします。
 ____
